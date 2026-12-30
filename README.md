@@ -29,9 +29,9 @@
 
 <div align="center">
 
-<video src="./assets/demo.mp4" controls width="320">
-  Votre navigateur ne supporte pas la lecture vidéo.
-</video>
+<div align="center">
+  <img src="./assets/demo.gif" alt="Démonstration Coffee Shop" width="320" />
+</div>
 
 </div>
 
