@@ -21,22 +21,21 @@
 **Coffee Shop** est une application mobile multiplateforme (Android, iOS, Web via Expo) conçue autour d'un thème sombre élégant inspiré de l'univers du café (`#0C0F14`, `#252A32`, accent `#D17842`). Elle permet à un utilisateur de créer un compte, parcourir un catalogue de cafés filtré par origine, consulter les fiches détaillées avec sélection de taille (**S / M / L**), gérer ses favoris, ajuster son panier avec calcul dynamique du prix, simuler un paiement et suivre l'historique de ses commandes.
 
 > [!NOTE]
-> **Périmètre du dépôt :** ce workspace contient uniquement le client mobile **React Native / Expo / TypeScript** situé dans [`Project-React-Native-main/`](./Project-React-Native-main). Le code source du serveur backend **Java / JAX-RS** ainsi que les scripts **MySQL** ne sont pas présents dans ce dépôt ; la section [Endpoints de l'API REST](#endpoints-de-lapi-rest) recense fidèlement l'ensemble des routes consommées par les services du frontend.
+> **Périmètre du dépôt :** ce workspace contient uniquement le client mobile **React Native / Expo / TypeScript** situé à la racine du dépôt. Le code source du serveur backend **Java / JAX-RS** ainsi que les scripts **MySQL** ne sont pas présents dans ce dépôt ; la section [Endpoints de l'API REST](#endpoints-de-lapi-rest) recense fidèlement l'ensemble des routes consommées par les services du frontend.
 
 ---
 
 ## Aperçu / Démonstration
 
-
-https://github.com/user-attachments/assets/4f1951e4-ab9a-4f41-a03d-6d680177e883
-
-
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/4f1951e4-ab9a-4f41-a03d-6d680177e883" width="320" controls></video>
+</div>
 
 ---
 
 ## Fonctionnalités implémentées
 
-### Application mobile (Frontend — `Project-React-Native-main/`)
+### Application mobile (Frontend)
 
 - **Authentification & gestion de compte** (`loginScreen.tsx`, `signupScreen.tsx`, `contextUser.tsx`)
   - Connexion par email et mot de passe avec validation du format d'email et vérification distante (`GET /user/exists`).
@@ -118,44 +117,43 @@ flowchart LR
 ### Structure des dossiers
 
 ```text
-Coffee Shop/
+coffee-shop-mobile-app/
 ├── README.md
-└── Project-React-Native-main/
-    ├── app.json                       # Configuration Expo (CoffeShope, portrait, typedRoutes)
-    ├── package.json                   # Dépendances et scripts npm/expo
-    ├── tsconfig.json                  # Configuration TypeScript stricte + alias @/*
-    ├── metro.config.js                # Configuration Metro pour react-native-svg-transformer
-    ├── setupProxy.js                  # Proxy HTTP (/CoffeeShopService → http://localhost:8080)
-    ├── .svgrrc                        # Remplacement dynamique des couleurs SVG (props.fill)
-    ├── declarations.d.ts              # Typage des imports *.svg
-    └── app/
-        ├── _layout.tsx                # Layout racine expo-router
-        ├── index.tsx                  # Point d'entrée principal & arbre des 6 providers
-        ├── data.tsx                   # Fonctions utilitaires locales en mémoire
-        ├── assets/
-        │   ├── icons/                 # 24 icônes SVG personnalisées (paiement, navigation, café)
-        │   └── images/                # Logo et image de café par défaut
-        ├── components/
-        │   ├── InputField.tsx
-        │   ├── componentsCataloge/    # cardView.tsx, catigorai.tsx, recherche.tsx
-        │   ├── componentsDitaille/    # sectionTop.tsx, sectionBas.tsx
-        │   └── componentsGlobale/     # header, bottomNavigationBar, cardInfo, gitIcont, boutons...
-        ├── contexts/                  # contextUser, contextProduit, contextQuantite,
-        │                              # contextCart, contextFavorite, contextHistory, contextAuth
-        ├── hooks/                     # useThemeColors.ts, useCustomNavigation.ts
-        ├── navigation/                # myStack.tsx, home.tsx, App.tsx
-        ├── screens/                   # loginScreen, signupScreen, cataloge, ditails,
-        │                              # cart, favorites, history, payment, AddProduct
-        ├── services/                  # Clients REST : produit, user, cart, favorite, history, quantite
-        ├── store/                     # store.ts (vide actuellement)
-        └── styles/                    # colors.ts, Sizes.ts, types.ts
+├── app.json                       # Configuration Expo (CoffeShope, portrait, typedRoutes)
+├── package.json                   # Dépendances et scripts npm/expo
+├── tsconfig.json                  # Configuration TypeScript stricte + alias @/*
+├── metro.config.js                # Configuration Metro pour react-native-svg-transformer
+├── setupProxy.js                  # Proxy HTTP (/CoffeeShopService → http://localhost:8080)
+├── .svgrrc                        # Remplacement dynamique des couleurs SVG (props.fill)
+├── declarations.d.ts              # Typage des imports *.svg
+└── app/
+    ├── _layout.tsx                # Layout racine expo-router
+    ├── index.tsx                  # Point d'entrée principal & arbre des 6 providers
+    ├── data.tsx                   # Fonctions utilitaires locales en mémoire
+    ├── assets/
+    │   ├── icons/                 # 24 icônes SVG personnalisées (paiement, navigation, café)
+    │   └── images/                # Logo et image de café par défaut
+    ├── components/
+    │   ├── InputField.tsx
+    │   ├── componentsCataloge/    # cardView.tsx, catigorai.tsx, recherche.tsx
+    │   ├── componentsDitaille/    # sectionTop.tsx, sectionBas.tsx
+    │   └── componentsGlobale/     # header, bottomNavigationBar, cardInfo, gitIcont, boutons...
+    ├── contexts/                  # contextUser, contextProduit, contextQuantite,
+    │                              # contextCart, contextFavorite, contextHistory, contextAuth
+    ├── hooks/                     # useThemeColors.ts, useCustomNavigation.ts
+    ├── navigation/                # myStack.tsx, home.tsx, App.tsx
+    ├── screens/                   # loginScreen, signupScreen, cataloge, ditails,
+    │                              # cart, favorites, history, payment, AddProduct
+    ├── services/                  # Clients REST : produit, user, cart, favorite, history, quantite
+    ├── store/                     # store.ts (vide actuellement)
+    └── styles/                    # colors.ts, Sizes.ts, types.ts
 ```
 
 ---
 
 ## Endpoints de l'API REST
 
-Les endpoints ci-dessous sont ceux **effectivement appelés** par les fichiers de `Project-React-Native-main/app/services/` et `contextQuantite.tsx`.
+Les endpoints ci-dessous sont ceux **effectivement appelés** par les fichiers de `app/services/` et `contextQuantite.tsx`.
 
 - **URL de base configurée** (`app/services/produit.ts`, constante `local`) :
   `https://<VOTRE_SERVEUR>/CoffeeShopService/wisd/`
@@ -248,21 +246,19 @@ Le code source du backend Java/JAX-RS et le script SQL n'étant pas inclus dans 
 
 ### 2. Configurer l'URL de l'API côté mobile
 
-Ouvrez [`Project-React-Native-main/app/services/produit.ts`](./Project-React-Native-main/app/services/produit.ts) et adaptez la constante `local` à votre serveur :
+Ouvrez [`app/services/produit.ts`](./app/services/produit.ts) et adaptez la constante `local` à votre serveur :
 
 ```ts
 // Exemple en local (émulateur Android : 10.0.2.2, ou IP locale sur téléphone physique)
 export const local = "http://<VOTRE_IP_OU_NGROK>/CoffeeShopService/wisd/";
 ```
 
-Pour le mode Web avec proxy de développement, ajustez si besoin la cible `target` dans [`Project-React-Native-main/setupProxy.js`](./Project-React-Native-main/setupProxy.js).
+Pour le mode Web avec proxy de développement, ajustez si besoin la cible `target` dans [`setupProxy.js`](./setupProxy.js).
 
 ### 3. Installer et lancer l'application mobile React Native
 
 ```bash
-# Se placer dans le dossier de l'application mobile
-cd Project-React-Native-main
-
+# Depuis la racine du dépôt cloné
 # Installer les dépendances
 npm install
 
@@ -270,7 +266,7 @@ npm install
 npx expo start
 ```
 
-Options de lancement direct depuis `Project-React-Native-main/` :
+Options de lancement direct depuis la racine du projet :
 
 ```bash
 npm run android   # Ouvrir sur un émulateur ou appareil Android
