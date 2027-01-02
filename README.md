@@ -27,13 +27,10 @@
 
 ## Aperçu / Démonstration
 
-<div align="center">
 
-<div align="center">
-  <img src="./assets/demo.gif" alt="Démonstration Coffee Shop" width="320" />
-</div>
+https://github.com/user-attachments/assets/4f1951e4-ab9a-4f41-a03d-6d680177e883
 
-</div>
+
 
 ---
 
